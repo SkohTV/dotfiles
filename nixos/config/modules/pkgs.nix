@@ -71,8 +71,10 @@ in {
     zoom-us # Sadge af
     teams-for-linux # Sadge af
     android-studio-full # Sadge af
-    jetbrains.idea-oss # Sadge af
+    android-tools
+    jetbrains.idea # Sadge af
     angular-language-server
+    postgres-language-server
 
     kdePackages.okular
     qalculate-gtk

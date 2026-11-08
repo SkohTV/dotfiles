@@ -30,7 +30,9 @@ local ls = {
 
     'cssls',             -- CSS / SCSS
     'jsonls',            -- JSON
-    'html'               -- HTML
+    'html',               -- HTML
+    'angularls', --
+    'postgres_lsp',
 }
 
 
