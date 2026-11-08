@@ -34,7 +34,6 @@ in {
     ".config/zellij".source = fullPath "${dotfiles}/config/zellij";
 
     ".config/starship.toml".source = fullPath "${dotfiles}/config/starship.toml";
-    ".config/okularrc".source = fullPath "${dotfiles}/config/okularrc";
 
     "dev/scripts".source = fullPath "${dotfiles}/scripts";
     ".config/wallpapers".source = fullPath "${dotfiles}/wallpapers";
