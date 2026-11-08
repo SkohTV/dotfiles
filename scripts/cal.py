@@ -109,7 +109,7 @@ def fetch_events():
         end = datetime.strptime(dtend.group(2), "%Y%m%dT%H%M%S").replace(tzinfo=event_tz)
         start_local = start.astimezone(local_tz)
         end_local = end.astimezone(local_tz)
-        name = summary.group(1).strip().replace(r'\n', '')
+        name = summary.group(1).replace(r'\n', '').strip()
 
         events.append(Event(name, cal_name, start_local, end_local))
 
