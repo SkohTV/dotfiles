@@ -15,9 +15,14 @@ hl.monitor({
 hl.monitor({
   output = secondary,
   mode = "preferred",
-  position = "20000x20000",
   scale = 1,
-}) -- TODO: add mirror ?
+  -- Extend
+  -- position = "20000x20000",
+
+  -- Mirror
+  position = "auto",
+  mirror = primary,
+})
 
 
 -- Env variables
@@ -38,13 +43,13 @@ end)
 
 -- Opacity
 hl.window_rule({ match = { class = "Alacritty" }, opacity = 0.9 })
-hl.window_rule({ match = { class = "obsidian" }, opacity = 0.9 })
+hl.window_rule({ match = { class = "md.obsidian.Obsidian" }, opacity = 0.9 })
 hl.window_rule({ match = { class = "discord" }, opacity = 0.9 })
 hl.window_rule({ match = { class = "Element" }, opacity = 0.9 })
 hl.window_rule({ match = { initial_title = "Discord Popout" }, opacity = 1 })
 
 -- Workspace bind
-hl.window_rule({ match = { class = "obsidian" }, workspace = 4 })
+hl.window_rule({ match = { class = "md.obsidian.Obsidian" }, workspace = 4 })
 hl.window_rule({ match = { class = "brave-browser" }, workspace = 7 })
 hl.window_rule({ match = { class = "discord" }, workspace = 10 })
 
@@ -55,7 +60,7 @@ hl.window_rule({ match = { class = "Matplotlib" }, float = true })
 hl.window_rule({ match = { class = "imv" }, float = true })
 hl.window_rule({ match = { class = "qalculate-gtk" }, float = true })
 hl.window_rule({ match = { class = "DesktopEditors" }, float = false })
-hl.window_rule({ match = { class = "obsidian", title = "Settings.*" }, float = true })
+hl.window_rule({ match = { class = "md.obsidian.Obsidian", title = "Settings.*" }, float = true })
 
 -- File explorer
 hl.window_rule({ match = { title = "Open Docment" }, float = true })
