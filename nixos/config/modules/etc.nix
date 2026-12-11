@@ -8,7 +8,7 @@
 
   virtualisation = {
     docker.enable = true;
-    vmware.host.enable = true;
+    # vmware.host.enable = true;
   };
 
   nix.settings.trusted-users = [ "root" "skoh" ];
