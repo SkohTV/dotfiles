@@ -1,4 +1,6 @@
-lazygit/state.yml
-btop/btop.log*
 ags/types
-astal/
+btop/btop.log*
+
+opencode/*
+!opencode/cli.json
+!opencode/opencode.jsonc
