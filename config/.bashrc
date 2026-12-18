@@ -20,6 +20,7 @@ alias ls='eza -1bghlF --colour=always --group-directories-first --icons=always'
 alias lt='eza -1bghlF --tree --colour=always --group-directories-first --icons=always'
 alias cat='bat'
 alias vim='nvim'
+alias oc='opencode'
 
 # Aliases: short
 alias c='clear'
@@ -40,7 +41,13 @@ function nix() {
 }
 
 function zr() {
-  test -z "$ZELLIJ" || zellij action rename-tab "$(basename "$(git rev-parse --show-toplevel 2>/dev/null || echo -)")"
+  if [[ -n "$ZELLIJ" ]]; then
+      NEW_CURRENT_WORKING_DIR_ZELLIJ="$(basename "$(git rev-parse --show-toplevel 2>/dev/null || echo -)")"
+      if [[ "$CURRENT_WORKING_DIR_ZELLIJ" != "$NEW_CURRENT_WORKING_DIR_ZELLIJ" ]]; then
+          CURRENT_WORKING_DIR_ZELLIJ="$NEW_CURRENT_WORKING_DIR_ZELLIJ"
+          zellij action rename-tab "$CURRENT_WORKING_DIR_ZELLIJ"
+      fi
+  fi
 }
 
 # Load ssh agent
@@ -49,6 +56,7 @@ if [[ -z "$SSH_AUTH_SOCK" ]]; then
 fi
 ssh-add ~/.ssh/nixos 2> /dev/null
 ssh-add ~/.ssh/aws.pem 2> /dev/null
+ssh-add ~/.ssh/new-aws.pem 2> /dev/null
 
 
 # Promt & cd
