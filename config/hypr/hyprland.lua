@@ -17,11 +17,11 @@ hl.monitor({
   mode = "preferred",
   scale = 1,
   -- Extend
-  -- position = "20000x20000",
+  position = "20000x20000",
 
   -- Mirror
-  position = "auto",
-  mirror = primary,
+  -- position = "auto",
+  -- mirror = primary,
 })
 
 
@@ -63,6 +63,8 @@ hl.window_rule({ match = { class = "DesktopEditors" }, float = false })
 hl.window_rule({ match = { class = "md.obsidian.Obsidian", title = "Settings.*" }, float = true })
 
 -- File explorer
+hl.window_rule({ match = { class = "dev.noctalia.luciole" }, float = true })
+hl.window_rule({ match = { class = "dev.noctalia.luciole-chooser" }, float = true })
 hl.window_rule({ match = { title = "Open Docment" }, float = true })
 hl.window_rule({ match = { title = "Open Files" }, float = true })
 hl.window_rule({ match = { class = "xdg-desktop-portal-gtk" }, float = true })
@@ -191,5 +193,5 @@ end
 
 -- TODO: test it
 hl.bind(main_mod .. " + TAB", hl.dsp.focus({ monitor = -1 }))
-hl.bind(main_mod .. " + SHIFT + TAB", hl.dsp.focus({ monitor = -1 }))
-hl.bind(main_mod .. " + SHIFT + TAB", hl.dsp.workspace.swap_monitors({ monitor1 = primary, monitor2 = secondary }))
+-- hl.bind(main_mod .. " + SHIFT + TAB", hl.dsp.focus({ monitor = -1 }))
+-- hl.bind(main_mod .. " + SHIFT + TAB", hl.dsp.workspace.swap_monitors({ monitor1 = primary, monitor2 = secondary }))
