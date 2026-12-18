@@ -1,0 +1,14 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // "model": "anthropic/claude-sonnet-5-5",
+  "default_agent": "readonly",
+  "agents": {
+    "readonly": {
+      "description": "Readonly access",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "deny" }
+      ]
+    }
+  }
+}
