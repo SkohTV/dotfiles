@@ -6,6 +6,14 @@
   security.polkit.enable = true; # Enable polkit
   environment.sessionVariables.NIXOS_OZONE_WL = "1"; # Hyprland fix zoom
 
+  xdg = {
+    mime.defaultApplications = {
+      "inode/directory" = [ "luciole.desktop" ];
+      "text/html" = [ "brave-browser.desktop" ];
+      "image/jpeg" = [ "imv-3.desktop" ];
+    };
+  };
+
   virtualisation = {
     docker.enable = true;
     # vmware.host.enable = true;

@@ -8,10 +8,9 @@ in {
 
   programs.git = {
     enable = true;
-    userName = "SkohTV";
-    userEmail = "contact@skoh.dev";
-
-    extraConfig = {
+    settings = {
+      user.name = "SkohTV";
+      user.email = "contact@skoh.dev";
       init.defaultBranch = "main";
       pull.rebase = true;
       rerere.enabled = true;
@@ -27,10 +26,11 @@ in {
     ".config/btop".source = fullPath "${dotfiles}/config/btop";
     ".config/dunst".source = fullPath "${dotfiles}/config/dunst";
     ".config/hypr".source = fullPath "${dotfiles}/config/hypr";
-    ".config/lazygit".source = fullPath "${dotfiles}/config/lazygit";
     ".config/nvim".source = fullPath "${dotfiles}/config/nvim";
+    ".config/opencode".source = fullPath "${dotfiles}/config/opencode";
     ".config/tofi".source = fullPath "${dotfiles}/config/tofi";
     ".config/wlogout".source = fullPath "${dotfiles}/config/wlogout";
+    ".config/xdg-desktop-portal".source = fullPath "${dotfiles}/config/xdg-desktop-portal";
     ".config/zellij".source = fullPath "${dotfiles}/config/zellij";
 
     ".config/starship.toml".source = fullPath "${dotfiles}/config/starship.toml";

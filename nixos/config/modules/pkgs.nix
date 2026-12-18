@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, unstable, ... }:
 
 let 
   # astal = pkgs.callPackage ../../flakes/astal/package.nix {};
@@ -68,10 +68,9 @@ in {
     discord
     vlc 
     element-desktop
+    unstable.luciole
     zoom-us # Sadge af
     teams-for-linux # Sadge af
-    # android-studio-full # Sadge af
-    # android-tools
     jetbrains.idea # Sadge af
     angular-language-server
     postgres-language-server
@@ -125,6 +124,7 @@ in {
     zellij # terminal multiplexer
     lazygit # git interface
     mprocs # long running process manager
+    opencode # llm agent tui
 
     ### Utils
     pkg-config # for cmake
@@ -160,9 +160,9 @@ in {
     wl-clip-persist # clipboard
 
     ### Utils
-    xdg-desktop-portal
-    xdg-desktop-portal-wlr
-    xdg-desktop-portal-gtk
+    # xdg-desktop-portal
+    # xdg-desktop-portal-wlr
+    # xdg-desktop-portal-gtk
 
     ### Ags (bar)
     sassc # compile css 
