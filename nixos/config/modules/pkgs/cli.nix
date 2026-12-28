@@ -45,6 +45,7 @@
     lazygit # git interface
     mprocs # long running process manager
     opencode # llm agent tui
+    claude-code # as a backend for opencode lmao
 
     ### Utils
     pkg-config # for cmake
