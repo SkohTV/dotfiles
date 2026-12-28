@@ -31,7 +31,12 @@ keybinds {
     unbind "Alt k"
     unbind "Alt l"
     unbind "Ctrl h"
-      bind "Ctrl m" { SwitchToMode "move"; }
+    bind "Ctrl m" { SwitchToMode "move"; }
+
+    unbind "Alt Left"
+    unbind "Alt Right"
+    bind "Ctrl Left" { GoToPreviousTab; }
+    bind "Ctrl Right" { GoToNextTab; }
   }
 }
 
@@ -41,7 +46,6 @@ load_plugins {
     hide_frame_except_for_search     "false"
     hide_frame_except_for_scroll     "false"
     hide_frame_except_for_fullscreen "false"
-
     }
 }
 
