@@ -1,7 +1,7 @@
 { lib, pkgs, ... }:
 {
 
-  users.users.nlt = {
+  users.users.nixos = {
     isNormalUser = true;
     extraGroups = [ "wheel" ];
     useDefaultShell = true;

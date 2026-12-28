@@ -1,7 +1,7 @@
 { config, ... }:
 
 let
-  dotfiles = "/home/nlt/dev/repo/dotfiles/";
+  dotfiles = "/home/nixos/dotfiles/";
   fullPath = path: config.lib.file.mkOutOfStoreSymlink path;
 
 in {
@@ -17,8 +17,8 @@ in {
     ".config/starship.toml".source = fullPath "${dotfiles}/config/starship.toml";
   };
 
-  home.username = "nlt";
-  home.homeDirectory = "/home/nlt/";
+  home.username = "nixo";
+  home.homeDirectory = "/home/nixos/";
 
   # Let home manager manage itself
   programs.home-manager.enable = true;

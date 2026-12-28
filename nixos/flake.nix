@@ -47,7 +47,7 @@
             modules = [ ./config/home.framework.nix ];
           };
 
-        nlt = home-manager.lib.homeManagerConfiguration {
+        nixos = home-manager.lib.homeManagerConfiguration {
             pkgs = nixpkgs.legacyPackages.${system};
             modules = [ ./config/home.thinkpad.nix ];
           };
