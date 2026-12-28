@@ -16,12 +16,16 @@
   outputs = {nixpkgs, home-manager, nixos-hardware, nixpkgs-unstable, nixos-wsl, ... }:
     let
       system = "x86_64-linux";
+      specialArgs = {
+        inherit system;
+        unstable = nixpkgs-unstable.legacyPackages.${system};
+      };
 
     in {
 
       nixosConfigurations = {
         "framework" = nixpkgs.lib.nixosSystem {
-          specialArgs = { unstable = nixpkgs-unstable.legacyPackages.${system}; };
+          specialArgs = specialArgs;
           modules = [
             nixos-hardware.nixosModules.framework-13-7040-amd
             ./config/configuration.framework.nix
@@ -29,7 +33,7 @@
         };
 
         "thinkpad" = nixpkgs.lib.nixosSystem {
-          specialArgs = { unstable = nixpkgs-unstable.legacyPackages.${system}; };
+          specialArgs = specialArgs; 
           modules = [
             nixos-wsl.nixosModules.default
             ./config/configuration.thinkpad.nix

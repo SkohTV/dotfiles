@@ -1,4 +1,4 @@
-{ ... }:
+{ system, ... }:
 
 {
 
@@ -29,8 +29,11 @@
 
 
   # Packages config
-  nixpkgs.config = {
-    allowUnfree = true;
+  nixpkgs = {
+    hostPlatform = system; 
+    config = {
+      allowUnfree = true;
+    };
   };
 
 
