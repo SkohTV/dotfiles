@@ -13,7 +13,7 @@
   };
 
 
-  outputs = {nixpkgs, home-manager, nixos-hardware, nixpkgs-unstable, ... }:
+  outputs = {nixpkgs, home-manager, nixos-hardware, nixpkgs-unstable, nixos-wsl, ... }:
     let
       system = "x86_64-linux";
 
