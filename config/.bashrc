@@ -27,8 +27,8 @@ if [[ "$USER" == "skoh" ]]; then
 
 
 # Only for thinkpad laptop
-elif [[ "$USER" == "nlt" ]]; then
-  export NH_FLAKE=/home/nlt/dotfiles/nixos
+elif [[ "$USER" == "nixos" ]]; then
+  export NH_FLAKE=/home/nixos/dotfiles/nixos
 fi
   
 
