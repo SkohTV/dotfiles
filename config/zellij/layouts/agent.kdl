@@ -1,0 +1,13 @@
+layout cwd="/home/skoh" {
+
+  default_tab_template {
+    pane size=1 borderless=true {
+      plugin location="mainbar"
+    }
+    pane name="agent" borderless=true {
+      cwd "dev/repo"
+      command "~/dev/scripts/opencode-fzf.sh"
+    }
+  }
+
+}
