@@ -17,21 +17,35 @@
       system = "x86_64-linux";
 
     in {
-      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-        specialArgs = { unstable = nixpkgs-unstable.legacyPackages.${system}; };
-        modules = [
-          nixos-hardware.nixosModules.framework-13-7040-amd
-          ./config/configuration.nix
-        ];
+
+      nixosConfigurations = {
+        "framework" = nixpkgs.lib.nixosSystem {
+          specialArgs = { unstable = nixpkgs-unstable.legacyPackages.${system}; };
+          modules = [
+            nixos-hardware.nixosModules.framework-13-7040-amd
+            ./config/configuration.framework.nix
+          ];
+        };
+
+        "thinkpad" = nixpkgs.lib.nixosSystem {
+          specialArgs = { unstable = nixpkgs-unstable.legacyPackages.${system}; };
+          modules = [
+            ./config/configuration.thinkpad.nix
+          ];
+        };
       };
 
-      homeConfigurations.skoh = home-manager.lib.homeManagerConfiguration {
-        pkgs = nixpkgs.legacyPackages.${system};
-        modules = [
-          ./config/home.nix
-        ];
+      homeConfigurations = {
+        skoh = home-manager.lib.homeManagerConfiguration {
+            pkgs = nixpkgs.legacyPackages.${system};
+            modules = [ ./config/home.framework.nix ];
+          };
+
+        nlt = home-manager.lib.homeManagerConfiguration {
+            pkgs = nixpkgs.legacyPackages.${system};
+            modules = [ ./config/home.thinkpad.nix ];
+          };
       };
 
     };
-
 }

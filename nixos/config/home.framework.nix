@@ -1,10 +1,18 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 
 let
   dotfiles = "/home/skoh/dev/repo/dotfiles/";
   fullPath = path: config.lib.file.mkOutOfStoreSymlink path;
 
 in {
+
+  gtk = {
+    enable = true;
+    iconTheme = {
+      name = "Papirus-Dark";
+      package = pkgs.papirus-icon-theme;
+    };
+  };
 
   programs.git = {
     enable = true;
@@ -38,7 +46,6 @@ in {
     "dev/scripts".source = fullPath "${dotfiles}/scripts";
     ".config/wallpapers".source = fullPath "${dotfiles}/wallpapers";
     ".local/share/icons".source = fullPath "${dotfiles}/icons";
-
   };
 
   home.username = "skoh";
