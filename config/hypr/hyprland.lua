@@ -14,7 +14,7 @@ hl.monitor({
 -- HDMI cable
 hl.monitor({
   output = secondary,
-  mode = "preferred",
+  mode = "highres",
   scale = 1,
   -- Extend
   position = "20000x20000",
@@ -34,7 +34,8 @@ hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
 -- Startup programs
 hl.on("hyprland.start", function ()
   hl.exec_cmd("alacritty -e $SHELL -c '$HOME/dev/scripts/zellij-init.sh home; exec $SHELL'", { workspace = 1 })
-  hl.exec_cmd("obsidian", { workspace = 4})
+  hl.exec_cmd("obsidian", { workspace = 3})
+  hl.exec_cmd("alacritty -e $SHELL -c '$HOME/dev/scripts/zellij-init.sh agent; exec $SHELL'", { workspace = 4 })
   hl.exec_cmd("alacritty -e $SHELL -c '$HOME/dev/scripts/zellij-init.sh nvim; exec $SHELL'", { workspace = 5 })
   hl.exec_cmd("alacritty -e $SHELL -c '$HOME/dev/scripts/zellij-init.sh main; exec $SHELL'", { workspace = 6 })
   hl.exec_cmd("brave", { workspace = 8 })
@@ -49,7 +50,7 @@ hl.window_rule({ match = { class = "Element" }, opacity = 0.9 })
 hl.window_rule({ match = { initial_title = "Discord Popout" }, opacity = 1 })
 
 -- Workspace bind
-hl.window_rule({ match = { class = "md.obsidian.Obsidian" }, workspace = 4 })
+hl.window_rule({ match = { class = "md.obsidian.Obsidian" }, workspace = 3 })
 hl.window_rule({ match = { class = "brave-browser" }, workspace = 7 })
 hl.window_rule({ match = { class = "discord" }, workspace = 10 })
 
@@ -63,8 +64,8 @@ hl.window_rule({ match = { class = "DesktopEditors" }, float = false })
 hl.window_rule({ match = { class = "md.obsidian.Obsidian", title = "Settings.*" }, float = true })
 
 -- File explorer
-hl.window_rule({ match = { class = "dev.noctalia.luciole" }, float = true })
-hl.window_rule({ match = { class = "dev.noctalia.luciole-chooser" }, float = true })
+hl.window_rule({ match = { class = "dev.noctalia.luciole" }, float = true, size = { 1300, 700 } })
+hl.window_rule({ match = { class = "dev.noctalia.luciole-chooser" }, float = true, size = { 1300, 700 } })
 hl.window_rule({ match = { title = "Open Docment" }, float = true })
 hl.window_rule({ match = { title = "Open Files" }, float = true })
 hl.window_rule({ match = { class = "xdg-desktop-portal-gtk" }, float = true })
@@ -182,6 +183,7 @@ hl.bind(main_mod .. " + SHIFT + J", hl.dsp.window.move({ direction = "d"}))
 
 hl.bind(main_mod .. " + SHIFT + C", hl.dsp.window.close())
 hl.bind(main_mod .. " + R", hl.dsp.exec_cmd("tofi-drun"))
+hl.bind(main_mod .. " + E", hl.dsp.exec_cmd("luciole"))
 hl.bind(main_mod .. " + X", hl.dsp.exec_cmd("$HOME/dev/scripts/wlogout.sh"))
 hl.bind(main_mod .. " + S", hl.dsp.exec_cmd("$HOME/dev/scripts/screenshot.sh"))
 
@@ -193,5 +195,11 @@ end
 
 -- TODO: test it
 hl.bind(main_mod .. " + TAB", hl.dsp.focus({ monitor = -1 }))
--- hl.bind(main_mod .. " + SHIFT + TAB", hl.dsp.focus({ monitor = -1 }))
--- hl.bind(main_mod .. " + SHIFT + TAB", hl.dsp.workspace.swap_monitors({ monitor1 = primary, monitor2 = secondary }))
+
+hl.bind(main_mod .. " + SHIFT + TAB", function()
+    local mons = hl.get_monitors()
+    if (#mons == 2) then
+        local names = { monitor1 = mons[1].name, monitor2 = mons[2].name }
+        hl.dispatch(hl.dsp.workspace.swap_monitors(names))
+    end
+end)
