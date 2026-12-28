@@ -6,6 +6,19 @@ let
 
 in {
 
+  programs.git = {
+    enable = true;
+    settings = {
+      user.name = "-";
+      user.email = "-";
+      init.defaultBranch = "main";
+      pull.rebase = true;
+      rerere.enabled = true;
+      rebase.updateRefs = true;
+    };
+  };
+
+
   home.file = {
     ".bashrc".source = fullPath "${dotfiles}/config/.bashrc";
 
