@@ -68,7 +68,7 @@
   # User config
   users.users.skoh = {
     isNormalUser = true;
-    extraGroups = ["wheel" "docker"]; # "wireshark"
+    extraGroups = [ "wheel" "docker" ]; # "wireshark"
     useDefaultShell = true;
   };
 
