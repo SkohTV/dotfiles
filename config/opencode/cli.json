@@ -1,19 +1,18 @@
 {
   "$schema": "https://opencode.ai/v2/cli.json",
   "theme": { "name": "tokyonight" },
+
   "session": {
     "sidebar": "auto",
     "scrollbar": false,
-    "thinking": "hide",
+    "thinking": "show",
     "grouping": "auto",
-    "verbosity": "low",
+    "verbosity": "medium",
     "image_preview": false,
-    "tps": true
+    "tps": false
   },
-  "attention": { "volume": 2.7755575615628914e-17 },
   
   "cursor": { "style": "block", "blinking": false },
-  
   "leader": { "timeout": 1000 },
 
   "keybinds": {
@@ -23,96 +22,74 @@
     "app.exit": ["<leader>q", "ctrl+c"],
     "terminal.suspend": "ctrl+z",
 
-    "which-key.toggle": "<leader>?",
-
-    
     "session.line.up": "ctrl+shift+u",
     "session.line.down": "ctrl+shift+d",
     "session.half.page.up": "ctrl+u",
     "session.half.page.down": "ctrl+d",
-    "session.page.up": ["ctrl+b", "pageup"],
-    "session.page.down": ["ctrl+f", "pagedown"],
     "session.first": ["<leader>g", "home"],   
     "session.last": ["<leader>G", "end"],     
     "session.message.previous": "<leader>k",
     "session.message.next": "<leader>j",
     "session.find": "<leader>/",              
 
-    
     "messages.copy": "<leader>y",
     "session.undo": "<leader>u",
     "session.redo": "<leader>r",
 
-    
     "command.palette.show": "<leader>p",      
     "session.list": "<leader>f",
     "model.list": "<leader>m",
     "agent.list": "<leader>a",
-    "theme.switch": "<leader>t",
     "session.timeline": "<leader>o",          
 
-    
+    "session.tab.next": "alt+right",          
+    "session.tab.previous": "alt+left",      
     "session.new": "<leader>n",
     "session.compact": "<leader>c",
     "session.rename": "<leader>R",
-    "session.tab.next": "<leader>]",          
-    "session.tab.previous": "<leader>[",      
     "session.tab.close": "<leader>x",         
     "session.interrupt": "escape",
-
+    "session.export": "none",
     
-    "pane.focus.left": "<leader>h",
-    "pane.focus.right": "<leader>l",
-    "session.child.next": "<leader>.",
-    "session.child.previous": "<leader>,",
-    "session.parent": "<leader>-",            
-
-    
-    "session.sidebar.toggle": "<leader>e",    
     "opencode.status": "<leader>s",
     "diff.open": "<leader>d",
-
-    
     "prompt.editor": "<leader>v",
 
-    
-    "diff.close": ["q", "escape"],
-    "diff.down": ["j", "down"],
-    "diff.up": ["k", "up"],
+    "diff.close": "q",
+    "diff.down": "j",
+    "diff.up": "k",
     "diff.half_page.down": "ctrl+d",
     "diff.half_page.up": "ctrl+u",
-    "diff.page.down": "ctrl+f",
-    "diff.page.up": "ctrl+b",
-    "diff.first": ["g", "home"],
-    "diff.last": ["shift+g", "end"],
+
+    "diff.first": "g",
+    "diff.last": "shift+g",
     "diff.next_hunk": "]",                    
     "diff.previous_hunk": "[",                
     "diff.next_file": "}",
     "diff.previous_file": "{",
     "diff.toggle_file_tree": "<leader>e",
 
-    
-    "dialog.select.prev": ["up", "ctrl+p", "ctrl+k"],
-    "dialog.select.next": ["down", "ctrl+n", "ctrl+j"],
+    "dialog.select.prev": "ctrl+k",
+    "dialog.select.next": "ctrl+j",
     "dialog.select.page_up": "ctrl+u",
     "dialog.select.page_down": "ctrl+d",
-
     
-    "prompt.autocomplete.prev": ["up", "ctrl+p"],
-    "prompt.autocomplete.next": ["down", "ctrl+n"],
+    "prompt.autocomplete.prev": "ctrl+j",
+    "prompt.autocomplete.next": "ctrl+k",
     "prompt.autocomplete.hide": "ctrl+e",
-
     
-    "input.delete.word.backward": ["ctrl+w", "alt+backspace"],
-    "input.newline": ["shift+return"],
+    "input.newline": "shift+return",
     "prompt.history.previous": "up",
     "prompt.history.next": "down"
   },
+
   "tabs": {
     "layout": "horizontal"
   },
+
   "terminal": {
     "title": true,
     "copy": "select"
   }
+
 }
