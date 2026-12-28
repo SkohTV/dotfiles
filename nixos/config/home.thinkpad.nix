@@ -17,7 +17,7 @@ in {
     ".config/starship.toml".source = fullPath "${dotfiles}/config/starship.toml";
   };
 
-  home.username = "nixo";
+  home.username = "nixos";
   home.homeDirectory = "/home/nixos/";
 
   # Let home manager manage itself
