@@ -3,6 +3,7 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     nixos-hardware.url = "github:nixos/nixos-hardware/master";
+    nixos-wsl.url = "github:nix-community/nixos-wsl/main";
 
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
@@ -30,6 +31,7 @@
         "thinkpad" = nixpkgs.lib.nixosSystem {
           specialArgs = { unstable = nixpkgs-unstable.legacyPackages.${system}; };
           modules = [
+            nixos-wsl.nixosModules.default
             ./config/configuration.thinkpad.nix
           ];
         };

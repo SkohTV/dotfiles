@@ -4,7 +4,6 @@
 
   # Imports
   imports = [
-    <nixos-wsl/modules>
 
     # Packages
     ./modules/pkgs/cli.nix
