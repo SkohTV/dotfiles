@@ -4,6 +4,7 @@
 
   # Imports
   imports = [
+    <nixos-wsl/modules>
 
     # Packages
     ./modules/pkgs/cli.nix
@@ -14,6 +15,11 @@
     # Other
     ./modules/etc.thinkpad.nix # All config stuff remaining
   ];
+
+  wsl = {
+    enable = true;
+    defaultUser = "nixos";
+  };
 
 
   # Enable experimental features (nix subcommands, flakes...)
@@ -30,5 +36,5 @@
 
 
   # Do not touch
-  # system.stateVersion = "24.11";
+  system.stateVersion = "26.11";
 }
