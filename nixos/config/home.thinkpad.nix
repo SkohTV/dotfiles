@@ -23,5 +23,5 @@ in {
   # Let home manager manage itself
   programs.home-manager.enable = true;
   home.enableNixpkgsReleaseCheck = false;
-  # home.stateVersion = "24.11";
+  home.stateVersion = "26.11";
 }

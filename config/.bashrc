@@ -8,11 +8,29 @@ bind '"\e[A": history-substring-search-backward'
 bind '"\e[B": history-substring-search-forward'
 bind 'set show-all-if-ambiguous on'
 
-export PROMPT_COMMAND="zr; history -a; history -n; $PROMPT_COMMAND"
-
+export PROMPT_COMMAND="history -a; history -n; $PROMPT_COMMAND"
 export EDITOR=nvim
-export NH_FLAKE=/home/skoh/dev/repo/dotfiles/nixos
 
+
+# Only for framework laptop
+if [[ "$USER" == "skoh" ]]; then
+  export NH_FLAKE=/home/skoh/dev/repo/dotfiles/nixos
+  export PROMPT_COMMAND="zr; $PROMPT_COMMAND"
+
+  # Load ssh agent
+  if [[ -z "$SSH_AUTH_SOCK" ]]; then
+    eval "$(ssh-agent -s)" > /dev/null
+  fi
+  ssh-add ~/.ssh/nixos 2> /dev/null
+  ssh-add ~/.ssh/aws.pem 2> /dev/null
+  ssh-add ~/.ssh/new-aws.pem 2> /dev/null
+
+
+# Only for thinkpad laptop
+elif [[ "$USER" == "nlt" ]]; then
+  export NH_FLAKE=/home/nlt/dotfiles/nixos
+fi
+  
 
 # Aliases: simple
 alias ll='eza -1abghlF --colour=always --group-directories-first --icons=always'
@@ -21,18 +39,13 @@ alias lt='eza -1bghlF --tree --colour=always --group-directories-first --icons=a
 alias cat='bat'
 alias vim='nvim'
 alias oc='opencode'
+alias copy='wl-copy'
 
 # Aliases: short
 alias c='clear'
 alias ssh='TERM=xterm-256color ssh'
 alias z='sh $HOME/dev/scripts/zellij-init.sh'
 alias py='python3'
-
-# Aliases: long
-alias copy='wl-copy'
-alias nixbuild='sudo nixos-rebuild switch --flake $HOME/dev/repo/dotfiles/nixos/'
-alias homebuild='home-manager switch --flake $HOME/dev/repo/dotfiles/nixos/'
-alias nixgc='sudo nix-collect-garbage --delete-older-than 14d'
 
 
 # Aliases: functions
@@ -49,15 +62,6 @@ function zr() {
       fi
   fi
 }
-
-# Load ssh agent
-if [[ -z "$SSH_AUTH_SOCK" ]]; then
-  eval "$(ssh-agent -s)" > /dev/null
-fi
-ssh-add ~/.ssh/nixos 2> /dev/null
-ssh-add ~/.ssh/aws.pem 2> /dev/null
-ssh-add ~/.ssh/new-aws.pem 2> /dev/null
-
 
 # Promt & cd
 eval "$(starship init bash)"
