@@ -1,0 +1,13 @@
+layout {
+
+  default_tab_template {
+
+    pane size=1 borderless=true {
+      plugin location="mainbar"
+    }
+
+    pane borderless=true { }
+
+  }
+
+}
