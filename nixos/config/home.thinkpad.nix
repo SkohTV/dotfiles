@@ -9,8 +9,8 @@ in {
   programs.git = {
     enable = true;
     settings = {
-      user.name = "-";
-      user.email = "-";
+      user.name = "SkohTV";
+      user.email = "contact@skoh.dev";
       init.defaultBranch = "main";
       pull.rebase = true;
       rerere.enabled = true;
