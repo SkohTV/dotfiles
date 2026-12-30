@@ -16,6 +16,7 @@ export EDITOR=nvim
 if [[ "$USER" == "skoh" ]]; then
   export NH_FLAKE=/home/skoh/dev/repo/dotfiles/nixos
   export PROMPT_COMMAND="zr; $PROMPT_COMMAND"
+  alias z='sh $HOME/dev/scripts/zellij-init.sh'
 
   # Load ssh agent
   if [[ -z "$SSH_AUTH_SOCK" ]]; then
@@ -44,7 +45,6 @@ alias copy='wl-copy'
 # Aliases: short
 alias c='clear'
 alias ssh='TERM=xterm-256color ssh'
-alias z='sh $HOME/dev/scripts/zellij-init.sh'
 alias py='python3'
 
 
