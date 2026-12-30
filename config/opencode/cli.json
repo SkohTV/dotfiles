@@ -19,6 +19,9 @@
     
     "leader": "ctrl+space",
 
+    "dialog.integration.delete": "ctrl+shift+d",
+    "dialog.integration.rename": "ctrl+shift+r",
+
     "app.exit": ["<leader>q", "ctrl+c"],
     "terminal.suspend": "ctrl+z",
 
