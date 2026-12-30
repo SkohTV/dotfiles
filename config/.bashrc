@@ -11,6 +11,11 @@ bind 'set show-all-if-ambiguous on'
 export PROMPT_COMMAND="history -a; history -n; $PROMPT_COMMAND"
 export EDITOR=nvim
 
+# Load ssh agent
+if [[ -z "$SSH_AUTH_SOCK" ]]; then
+  eval "$(ssh-agent -s)" > /dev/null
+fi
+
 
 # Only for framework laptop
 if [[ "$USER" == "skoh" ]]; then
@@ -18,10 +23,6 @@ if [[ "$USER" == "skoh" ]]; then
   export PROMPT_COMMAND="zr; $PROMPT_COMMAND"
   alias z='sh $HOME/dev/scripts/zellij-init.sh'
 
-  # Load ssh agent
-  if [[ -z "$SSH_AUTH_SOCK" ]]; then
-    eval "$(ssh-agent -s)" > /dev/null
-  fi
   ssh-add ~/.ssh/nixos 2> /dev/null
   ssh-add ~/.ssh/aws.pem 2> /dev/null
   ssh-add ~/.ssh/new-aws.pem 2> /dev/null
@@ -30,6 +31,8 @@ if [[ "$USER" == "skoh" ]]; then
 # Only for thinkpad laptop
 elif [[ "$USER" == "nixos" ]]; then
   export NH_FLAKE=/home/nixos/dotfiles/nixos
+
+  ssh-add ~/.ssh/thinkpad 2> /dev/null
 fi
   
 
