@@ -4,9 +4,11 @@ layout cwd="/home/skoh" {
     pane size=1 borderless=true {
       plugin location="mainbar"
     }
+
     pane name="agent" borderless=true {
       cwd "dev/repo"
-      command "~/dev/scripts/opencode-fzf.sh"
+      command "bash"
+      args "-c" "export OPENCODE_DISABLE_FREE_MODELS=1; ~/dev/scripts/opencode-fzf.sh"
     }
   }
 
